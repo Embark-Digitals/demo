@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #090b0f;
+  --surface: rgba(24, 27, 34, 0.82);
+  --surface-raised: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.12);
+  --text-primary: #f5f7fa;
+  --text-secondary: #aeb5c2;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-950 font-sans text-text-primary antialiased;
+  min-width: 360px;
+}
+
+/* Atmospheric background: restrained amber, blue and teal glows (CSS only). */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(52rem 36rem at 88% -8%, rgba(242, 140, 40, 0.16), transparent 60%),
+    radial-gradient(46rem 34rem at -10% 24%, rgba(47, 107, 255, 0.14), transparent 62%),
+    radial-gradient(40rem 32rem at 62% 108%, rgba(25, 183, 165, 0.1), transparent 60%),
+    linear-gradient(180deg, #0b0e14 0%, #090b0f 55%, #08090d 100%);
+}
+
+/* Glass panel base. Blur kept modest for readability. */
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Focus visibility for keyboard users. */
+:focus-visible {
+  outline: 2px solid #2f6bff;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: rgba(47, 107, 255, 0.45);
+}
+
+/* Scrollbar, subtle. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+/* Motion discipline: 150–300ms, and off entirely on request. */
+.transition-soft {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease,
+    opacity 220ms ease;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-in {
+  animation: rise-in 260ms ease both;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Recharts text should use secondary ink, never series colour. */
+.recharts-text {
+  fill: #aeb5c2;
+  font-size: 11px;
+}
+
+.recharts-default-tooltip {
+  border-radius: 12px !important;
+}
+
+/* Screen-reader-only utility (Tailwind's sr-only exists; kept for clarity). */

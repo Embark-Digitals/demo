@@ -1,0 +1,42 @@
+# --- Dependencies & build output ---
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+*.local
+
+# --- Environment & secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Confidential reference material (never publish) ---
+# The public repository must not contain any supplied source PDFs,
+# concept documents or reference screenshots.
+_references/
+*.pdf
+*.jpeg
+*.jpg
+UI.jpeg
+"Working the deal — model.pdf"
+2026-07-02-Lefokisi-Concept*.pdf
+persona-sa*.pdf
+
+# --- Editor & OS ---
+.vscode/
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Local agent/tool folders ---
+.claude/
+
+# --- Logs & tooling ---
+logs/
+*.log
+npm-debug.log*
+.eslintcache
+*.tsbuildinfo

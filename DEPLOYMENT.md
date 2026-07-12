@@ -25,6 +25,9 @@ Workflow: [.github/workflows/deploy-preview.yml](.github/workflows/deploy-previe
 - The preview workflow checks out both branches separately, runs `npm ci`,
   `npm run lint`, `npm run test` and `npm run build` for each branch, then publishes
   one combined GitHub Pages artifact.
+- The preview deployment uses the `github-pages-preview` environment so repository
+  branch protection on the normal `github-pages` environment can continue protecting
+  the root deployment workflow.
 - Artifact layout:
 
 ```text

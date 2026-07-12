@@ -9,10 +9,13 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-brand-blue text-white hover:bg-brand-blue/85 border border-brand-blue/40 shadow-glow',
-  secondary: 'bg-white/8 text-text-primary hover:bg-white/14 border border-white/15',
-  ghost: 'bg-transparent text-text-secondary hover:bg-white/8 hover:text-text-primary border border-transparent',
-  danger: 'bg-brand-red/15 text-brand-red hover:bg-brand-red/25 border border-brand-red/30',
+    'bg-brand-blue/15 text-brand-blue border border-brand-blue/30 hover:bg-brand-blue/25 hover:border-brand-blue/50 shadow-[0_0_15px_rgba(56,189,248,0.15)]',
+  secondary: 
+    'bg-white/5 text-text-primary hover:bg-white/10 border border-white/10 hover:border-white/20',
+  ghost: 
+    'bg-transparent text-text-secondary hover:bg-white/5 hover:text-text-primary border border-transparent',
+  danger: 
+    'bg-brand-red/10 text-brand-red hover:bg-brand-red/20 border border-brand-red/20 hover:border-brand-red/40',
 };
 
 export function Button({ variant = 'secondary', icon, className = '', children, ...rest }: ButtonProps) {

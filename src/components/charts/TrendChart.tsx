@@ -65,9 +65,10 @@ export function TrendChart<T extends object>({
                 dataKey={s.key}
                 name={s.label}
                 stroke={s.color}
-                strokeWidth={2}
+                strokeWidth={3}
+                style={{ filter: `drop-shadow(0 0 8px ${s.color}80)` }}
                 dot={{ r: 3, fill: s.color, stroke: chartColors.surface, strokeWidth: 2 }}
-                activeDot={{ r: 5, stroke: chartColors.surface, strokeWidth: 2 }}
+                activeDot={{ r: 6, fill: '#fff', stroke: s.color, strokeWidth: 3 }}
                 isAnimationActive={false}
               />
             ))}

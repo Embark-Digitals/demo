@@ -2,45 +2,45 @@ import { NavLink } from 'react-router-dom';
 import { Radar } from 'lucide-react';
 import { navItems } from './navItems';
 
-/** Persistent desktop navigation. */
+/** 
+ * Persistent desktop navigation. 
+ * Rebuilt as a compact floating pill mimicking the premium reference design. 
+ */
 export function Sidebar() {
   return (
-    <aside className="glass sticky top-4 hidden h-[calc(100vh-2rem)] w-60 shrink-0 flex-col rounded-panel p-4 lg:flex">
-      <div className="mb-6 flex items-center gap-3 px-2 pt-1">
-        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-blue/20 text-brand-blue">
-          <Radar size={20} aria-hidden="true" />
+    <aside className="surface-shell sticky top-4 hidden h-[calc(100vh-2rem)] w-16 shrink-0 flex-col items-center rounded-3xl py-6 lg:flex">
+      <div className="mb-8 flex flex-col items-center gap-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-amber/20 text-brand-amber shadow-glow">
+          <Radar size={22} aria-hidden="true" />
         </span>
-        <div>
-          <p className="text-sm font-semibold leading-tight">Insight 360</p>
-          <p className="text-[11px] leading-tight text-text-muted">Intelligence Decision Studio</p>
-        </div>
       </div>
 
-      <nav aria-label="Primary" className="flex-1">
-        <ul className="space-y-1">
+      <nav aria-label="Primary" className="flex-1 w-full px-2">
+        <ul className="space-y-4 w-full flex flex-col items-center">
           {navItems.map(({ to, label, icon: Icon }) => (
-            <li key={to}>
+            <li key={to} className="relative group flex justify-center w-full">
               <NavLink
                 to={to}
+                aria-label={label}
                 className={({ isActive }) =>
-                  `transition-soft flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${
+                  `transition-soft flex h-10 w-10 items-center justify-center rounded-xl ${
                     isActive
-                      ? 'bg-brand-blue/18 font-medium text-text-primary shadow-glow'
-                      : 'text-text-secondary hover:bg-white/6 hover:text-text-primary'
+                      ? 'bg-brand-amber/20 text-brand-amber shadow-[inset_0_0_0_1px_rgba(245,158,11,0.3)]'
+                      : 'text-text-secondary hover:bg-white/10 hover:text-text-primary'
                   }`
                 }
               >
-                <Icon size={17} aria-hidden="true" />
-                {label}
+                <Icon size={20} aria-hidden="true" />
               </NavLink>
+              
+              {/* Tooltip */}
+              <div className="absolute left-14 top-1/2 -translate-y-1/2 rounded-md bg-surface-solid px-3 py-1.5 text-xs font-medium text-text-primary opacity-0 shadow-xl transition-opacity group-hover:opacity-100 pointer-events-none whitespace-nowrap border border-white/10 z-50">
+                {label}
+              </div>
             </li>
           ))}
         </ul>
       </nav>
-
-      <p className="px-2 pb-1 text-[11px] leading-relaxed text-text-muted">
-        Demo build — all data is illustrative and no content is ever published.
-      </p>
     </aside>
   );
 }

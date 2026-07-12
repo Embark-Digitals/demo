@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  /* Retain legacy variables for compatibility while migrating */
   --ink: #090b0f;
   --surface: rgba(24, 27, 34, 0.82);
   --surface-raised: rgba(255, 255, 255, 0.06);
@@ -21,19 +22,55 @@ body {
   min-width: 360px;
 }
 
-/* Atmospheric background: restrained amber, blue and teal glows (CSS only). */
+/* Atmospheric background: warm amber, blue and teal glows (CSS only). */
 .atmosphere {
   position: fixed;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(52rem 36rem at 88% -8%, rgba(242, 140, 40, 0.16), transparent 60%),
-    radial-gradient(46rem 34rem at -10% 24%, rgba(47, 107, 255, 0.14), transparent 62%),
-    radial-gradient(40rem 32rem at 62% 108%, rgba(25, 183, 165, 0.1), transparent 60%),
-    linear-gradient(180deg, #0b0e14 0%, #090b0f 55%, #08090d 100%);
+    radial-gradient(55rem 40rem at 85% 15%, rgba(245, 158, 11, 0.18), transparent 60%),
+    radial-gradient(46rem 34rem at -10% 24%, rgba(56, 189, 248, 0.12), transparent 62%),
+    radial-gradient(40rem 32rem at 62% 108%, rgba(45, 212, 191, 0.1), transparent 60%),
+    linear-gradient(180deg, #020617 0%, #090b0f 55%, #020617 100%);
 }
 
-/* Glass panel base. Blur kept modest for readability. */
+/* --- Surface Hierarchy (New Premium Glass Tokens) --- */
+
+/* Level 0: The Floating Shell */
+.surface-shell {
+  @apply bg-surface-shell;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Level 1: Primary Panels */
+.surface-panel {
+  @apply bg-surface-panel;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+/* Level 2: Nested Cards / Forms */
+.surface-card {
+  @apply bg-surface-card;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Level 3: Solid/Reports */
+.surface-solid {
+  @apply bg-surface-solid;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Legacy Glass panel base. */
 .glass {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -43,30 +80,30 @@ body {
 
 /* Focus visibility for keyboard users. */
 :focus-visible {
-  outline: 2px solid #2f6bff;
+  outline: 2px solid #f59e0b; /* Amber */
   outline-offset: 2px;
   border-radius: 6px;
 }
 
 ::selection {
-  background: rgba(47, 107, 255, 0.45);
+  background: rgba(245, 158, 11, 0.45);
 }
 
 /* Scrollbar, subtle. */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
 }
 
 /* Motion discipline: 150–300ms, and off entirely on request. */
 .transition-soft {
   transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    box-shadow 220ms ease,
-    transform 220ms ease,
-    opacity 220ms ease;
+    background-color 200ms ease-out,
+    border-color 200ms ease-out,
+    color 200ms ease-out,
+    box-shadow 300ms ease-out,
+    transform 300ms ease-out,
+    opacity 300ms ease-out;
 }
 
 @keyframes rise-in {
@@ -81,7 +118,7 @@ body {
 }
 
 .rise-in {
-  animation: rise-in 260ms ease both;
+  animation: rise-in 350ms ease-out both;
 }
 
 @keyframes pulse-dot {
@@ -111,14 +148,36 @@ body {
   }
 }
 
-/* Recharts text should use secondary ink, never series colour. */
+/* Recharts text should use secondary text, never series colour. */
 .recharts-text {
-  fill: #aeb5c2;
+  fill: #94a3b8;
   font-size: 11px;
 }
 
 .recharts-default-tooltip {
+  background-color: rgba(30, 41, 59, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
   border-radius: 12px !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(12px) !important;
+  color: #f8fafc !important;
+}
+
+.recharts-tooltip-item-name {
+  color: #94a3b8 !important;
+}
+
+.recharts-tooltip-item-value {
+  color: #f8fafc !important;
+  font-weight: 500 !important;
+}
+
+.chart-glow {
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.5));
+}
+
+.chart-glow-blue {
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.5));
 }
 
 /* Screen-reader-only utility (Tailwind's sr-only exists; kept for clarity). */

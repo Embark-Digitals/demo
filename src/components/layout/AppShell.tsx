@@ -6,24 +6,34 @@ import { GuidedTourOverlay } from '../../features/guidedDemo/GuidedTourOverlay';
 
 export function AppShell() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex items-center justify-center lg:p-6 xl:p-10">
       <div className="atmosphere" aria-hidden="true" />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand-blue focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand-amber focus:px-4 focus:py-2 focus:text-sm focus:text-white"
       >
         Skip to main content
       </a>
 
-      <div className="mx-auto flex max-w-[1440px] gap-4 p-3 sm:p-4">
+      {/* 
+        Responsive layout: 
+        Mobile/Tablet: Edge to edge or small margins. 
+        Desktop: Floating shell with detached sidebar.
+      */}
+      <div className="w-full h-full lg:h-[calc(100vh-3rem)] xl:h-[calc(100vh-5rem)] max-w-[1600px] flex gap-6 xl:gap-8 mx-auto">
         <Sidebar />
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
-          <MobileNavigation />
+        
+        <div className="flex-1 flex flex-col min-w-0 lg:surface-shell lg:rounded-[2rem] shadow-2xl relative overflow-hidden transition-soft">
           <TopBar />
-          <main id="main-content" className="min-w-0 flex-1 pb-24">
+          <main id="main-content" className="flex-1 min-w-0 overflow-y-auto p-4 md:p-6 lg:p-8 xl:p-10 pb-24 lg:pb-8">
             <Outlet />
           </main>
         </div>
+      </div>
+
+      {/* Mobile persistent navigation */}
+      <div className="lg:hidden">
+        <MobileNavigation />
       </div>
 
       <GuidedTourOverlay />

@@ -82,7 +82,7 @@ const BOUNDARIES = [
 
 export function AboutPage() {
   return (
-    <div className="space-y-4">
+    <div className="space-y-6 pb-12">
       <SectionHeading
         level={1}
         kicker="How it works"
@@ -92,79 +92,82 @@ export function AboutPage() {
       <DemoDisclaimer />
 
       {/* The loop */}
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
         {LOOP_STEPS.map(({ Icon, step, title, detail, color }) => (
-          <GlassPanel key={step} as="article">
-            <div className="flex items-center justify-between">
-              <span className={`flex h-10 w-10 items-center justify-center rounded-xl bg-white/6 ${color}`}>
-                <Icon size={19} aria-hidden="true" />
+          <GlassPanel key={step} level="panel" as="article" className="flex flex-col group hover:-translate-y-1 transition-transform duration-300">
+            <div className="flex items-center justify-between mb-4">
+              <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-card border border-white/5 shadow-inner ${color}`}>
+                <Icon size={22} aria-hidden="true" />
               </span>
-              <span className="text-2xl font-semibold text-white/15">{step}</span>
+              <span className="text-3xl font-black text-white/5 tracking-tighter transition-colors group-hover:text-white/10">{step}</span>
             </div>
-            <h2 className="mt-3 text-base font-semibold">{title}</h2>
-            <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">{detail}</p>
+            <h2 className="text-lg font-bold text-white tracking-tight">{title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-text-secondary">{detail}</p>
           </GlassPanel>
         ))}
 
-        <GlassPanel className="flex flex-col justify-center border-brand-blue/25 bg-brand-blue/8">
-          <h2 className="text-base font-semibold">See it in motion</h2>
-          <p className="mt-1.5 text-sm leading-relaxed text-text-secondary">
-            The guided demo walks the full loop in about five minutes, from the Intelligence Pulse
-            to the learning comparison.
-          </p>
-          <Link
-            to="/overview"
-            className="transition-soft mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-brand-blue/40 bg-brand-blue px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-blue/85"
-          >
-            Go to Overview
-          </Link>
+        <GlassPanel level="panel" className="flex flex-col justify-center border-brand-blue/30 bg-gradient-to-br from-brand-blue/10 to-transparent relative overflow-hidden group">
+          <div className="absolute -top-24 -right-24 w-64 h-64 bg-brand-blue/20 rounded-full blur-[80px] pointer-events-none group-hover:bg-brand-blue/30 transition-colors"></div>
+          <div className="relative z-10">
+            <h2 className="text-xl font-bold text-white tracking-tight">See it in motion</h2>
+            <p className="mt-2 text-sm leading-relaxed text-brand-blue/80 font-medium">
+              The guided demo walks the full loop in about five minutes, from the Intelligence Pulse
+              to the learning comparison.
+            </p>
+            <Link
+              to="/overview"
+              className="transition-soft mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-brand-blue/40 bg-brand-blue px-6 py-3 text-sm font-bold text-white hover:bg-brand-blue/90 shadow-[0_0_15px_rgba(56,189,248,0.3)] hover:shadow-[0_0_25px_rgba(56,189,248,0.5)]"
+            >
+              Go to Overview
+            </Link>
+          </div>
         </GlassPanel>
       </div>
 
       {/* What powers the demo */}
-      <div className="grid gap-4 xl:grid-cols-2">
-        <GlassPanel>
+      <div className="grid gap-6 xl:grid-cols-2">
+        <GlassPanel level="panel">
           <SectionHeading
             title="What powers this demo"
             description="Deliberately transparent machinery."
           />
-          <ul className="list-disc space-y-2 pl-5 text-sm text-text-secondary">
-            <li>
-              <strong className="text-text-primary">Mock listening service</strong> — authored
+          <ul className="mt-4 list-disc space-y-3 pl-5 text-sm text-text-secondary">
+            <li className="leading-relaxed">
+              <strong className="text-white font-semibold">Mock listening service</strong> — authored
               datasets standing in for a real listening provider, behind the same interface a live
               service would use.
             </li>
-            <li>
-              <strong className="text-text-primary">Deterministic heuristic engine</strong> —
+            <li className="leading-relaxed">
+              <strong className="text-white font-semibold">Deterministic heuristic engine</strong> —
               transparent writing rules (date, eligibility, channel, documents, tone, length) score
               every draft the same way every time.
             </li>
-            <li>
-              <strong className="text-text-primary">Synthetic persona panel</strong> — eight
+            <li className="leading-relaxed">
+              <strong className="text-white font-semibold">Synthetic persona panel</strong> — eight
               authored viewpoints that translate rule hits into human-sounding objections.
             </li>
-            <li>
-              <strong className="text-text-primary">Governance state machine</strong> — five
+            <li className="leading-relaxed">
+              <strong className="text-white font-semibold">Governance state machine</strong> — five
               approval stages with an append-only audit trail.
             </li>
           </ul>
-          <p className="mt-3 text-xs text-text-muted">
+          <p className="mt-5 text-sm font-medium text-text-muted bg-surface-card p-4 rounded-xl border border-white/5">
             In production, each mock service would be replaced behind its interface: real listening
             providers, calibrated models, retrieval-grounded persona reactions and server-side audit
             storage.
           </p>
         </GlassPanel>
 
-        <GlassPanel>
+        <GlassPanel level="panel">
           <SectionHeading
             title="What this platform will not do"
             description="Boundaries that hold in the demo and beyond."
           />
-          <ul className="space-y-2.5">
+          <ul className="mt-4 space-y-4">
             {BOUNDARIES.map((b) => (
-              <li key={b} className="flex items-start gap-2.5 text-sm text-text-secondary">
-                <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-red" />
-                {b}
+              <li key={b} className="flex items-start gap-3 text-sm text-text-secondary bg-surface-card p-4 rounded-xl border border-white/5 shadow-inner">
+                <span aria-hidden="true" className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-red shadow-[0_0_8px_rgba(239,68,68,0.6)]" />
+                <span className="font-medium leading-relaxed">{b}</span>
               </li>
             ))}
           </ul>

@@ -16,19 +16,19 @@ export function ScoreRing({ score, label, size = 132, tone = 'auto' }: ScoreRing
 
   const fill =
     tone === 'blue'
-      ? '#2F6BFF'
+      ? '#38BDF8' // brand-teal/blue accent
       : clamped >= 75
         ? '#49B95D'
         : clamped >= 45
-          ? '#F28C28'
+          ? '#F59E0B' // amber
           : '#E2535D';
   const track =
     tone === 'blue'
-      ? 'rgba(47,107,255,0.18)'
+      ? 'rgba(56,189,248,0.18)'
       : clamped >= 75
         ? 'rgba(73,185,93,0.18)'
         : clamped >= 45
-          ? 'rgba(242,140,40,0.18)'
+          ? 'rgba(245,158,11,0.18)'
           : 'rgba(226,83,93,0.18)';
 
   return (
@@ -38,7 +38,7 @@ export function ScoreRing({ score, label, size = 132, tone = 'auto' }: ScoreRing
       className="relative inline-flex items-center justify-center"
       style={{ width: size, height: size }}
     >
-      <svg width={size} height={size} aria-hidden="true">
+      <svg width={size} height={size} aria-hidden="true" style={{ filter: `drop-shadow(0 0 8px ${track})` }}>
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={track} strokeWidth={stroke} />
         <circle
           cx={size / 2}
@@ -53,8 +53,8 @@ export function ScoreRing({ score, label, size = 132, tone = 'auto' }: ScoreRing
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-3xl font-semibold leading-none">{clamped}</span>
-        <span className="mt-1 max-w-[80%] text-center text-[10px] uppercase tracking-wide text-text-muted">
+        <span className="text-4xl font-semibold leading-none tracking-tight text-white">{clamped}</span>
+        <span className="mt-1 max-w-[80%] text-center text-[10px] uppercase tracking-widest text-text-muted">
           {label}
         </span>
       </div>

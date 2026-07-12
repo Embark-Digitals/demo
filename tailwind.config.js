@@ -10,28 +10,33 @@ export default {
           800: '#12151D',
         },
         surface: {
-          DEFAULT: 'rgba(24, 27, 34, 0.82)',
+          DEFAULT: 'rgba(24, 27, 34, 0.82)', /* Legacy */
           raised: 'rgba(255, 255, 255, 0.06)',
           border: 'rgba(255, 255, 255, 0.12)',
+          /* New hierarchy */
+          shell: 'rgba(15, 23, 34, 0.40)',
+          panel: 'rgba(15, 23, 34, 0.65)',
+          card: 'rgba(30, 41, 59, 0.85)',
+          solid: 'rgba(15, 23, 34, 0.95)',
         },
         brand: {
-          blue: '#2F6BFF',
+          blue: '#2F6BFF',   /* Primary Data */
           teal: '#19B7A5',
-          amber: '#F28C28',
-          green: '#49B95D',
-          red: '#E2535D',
-          purple: '#7557D5',
+          amber: '#F59E0B',  /* Environmental / Attention */
+          green: '#49B95D',  /* Positive */
+          red: '#E2535D',    /* Risk */
+          purple: '#8B5CF6', /* Persona */
         },
         chart: {
-          1: '#2F6BFF',
-          2: '#129A8A',
-          3: '#D97210',
-          4: '#7557D5',
+          1: '#38BDF8', /* Light blue */
+          2: '#2DD4BF', /* Teal */
+          3: '#F59E0B', /* Amber */
+          4: '#A78BFA', /* Purple */
         },
         text: {
-          primary: '#F5F7FA',
-          secondary: '#AEB5C2',
-          muted: '#7C8494',
+          primary: '#F8FAFC',
+          secondary: '#94A3B8',
+          muted: '#64748B',
         },
       },
       fontFamily: {

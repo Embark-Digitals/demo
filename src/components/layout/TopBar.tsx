@@ -19,8 +19,8 @@ export function TopBar() {
   };
 
   return (
-    <header className="glass flex flex-wrap items-center justify-between gap-3 rounded-panel px-4 py-3 sm:px-5">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+    <header className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 sm:px-8 border-b border-white/5 relative z-10">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <p className="flex items-center gap-2 text-sm">
           <Building2 size={15} className="text-brand-teal" aria-hidden="true" />
           <span className="text-text-muted">Workspace</span>

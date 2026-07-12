@@ -12,10 +12,10 @@ export function MetricCard({ metric }: { metric: IntelligenceMetric }) {
     metric.trend === 'up' ? TrendingUp : metric.trend === 'down' ? TrendingDown : Minus;
 
   return (
-    <GlassPanel as="article" className="min-w-0" aria-label={`${metric.label}: ${metric.value}`}>
-      <p className="text-xs font-medium uppercase tracking-wide text-text-muted">{metric.label}</p>
-      <p className="mt-2 text-2xl font-semibold sm:text-3xl">{metric.value}</p>
-      <p className={`mt-1 flex items-center gap-1.5 text-sm ${deltaColor}`}>
+    <GlassPanel level="card" as="article" className="min-w-0" aria-label={`${metric.label}: ${metric.value}`}>
+      <p className="text-xs font-medium uppercase tracking-wider text-text-muted">{metric.label}</p>
+      <p className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-white">{metric.value}</p>
+      <p className={`mt-2 flex items-center gap-1.5 text-sm font-medium ${deltaColor}`}>
         <TrendIcon size={15} aria-hidden="true" />
         <span>{metric.delta}</span>
       </p>

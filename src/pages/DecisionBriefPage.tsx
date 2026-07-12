@@ -105,7 +105,7 @@ export function DecisionBriefPage() {
   const retest = () => dispatch({ type: 'run-analysis' });
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6 pb-12">
       <SectionHeading
         level={1}
         kicker="Decision Brief"
@@ -116,7 +116,8 @@ export function DecisionBriefPage() {
             <Button
               variant="secondary"
               onClick={retest}
-              icon={<RefreshCcw size={14} aria-hidden="true" />}
+              icon={<RefreshCcw size={15} aria-hidden="true" />}
+              className="py-3 px-5 text-sm"
             >
               Retest Message
             </Button>
@@ -124,7 +125,8 @@ export function DecisionBriefPage() {
               variant="primary"
               onClick={applyRecommendation}
               disabled={rewriteAlreadyApplied}
-              icon={<Wand2 size={14} aria-hidden="true" />}
+              icon={<Wand2 size={15} aria-hidden="true" />}
+              className="py-3 px-6 text-sm"
             >
               {rewriteAlreadyApplied ? 'Recommendation applied' : 'Apply Recommendation'}
             </Button>
@@ -134,19 +136,20 @@ export function DecisionBriefPage() {
       <DemoDisclaimer />
 
       {/* Scores row */}
-      <div className="grid gap-4 lg:grid-cols-3">
-        <GlassPanel className="flex flex-col items-center justify-center gap-4 sm:flex-row lg:col-span-2">
-          <div className="flex flex-1 flex-wrap items-center justify-center gap-6 py-2">
+      <div className="grid gap-6 lg:grid-cols-3">
+        <GlassPanel level="panel" className="flex flex-col items-center justify-center gap-6 sm:flex-row lg:col-span-2 relative overflow-hidden">
+          <div className="absolute left-0 top-0 h-full w-full bg-gradient-to-r from-brand-blue/5 to-transparent pointer-events-none" aria-hidden="true" />
+          <div className="flex flex-1 flex-wrap items-center justify-center gap-8 py-4 relative z-10">
             <ScoreRing score={analysis.predictedScore} label="Predicted reception" />
             <ScoreRing score={analysis.contextAdjustedScore} label="Context-adjusted" />
-            <div className="max-w-[220px] space-y-2 text-sm">
+            <div className="max-w-[240px] space-y-3 text-sm">
               <p>
-                <span className="text-text-muted">Confidence: </span>
-                <span className="font-medium capitalize">{analysis.confidence}</span>
+                <span className="text-text-muted font-medium">Confidence: </span>
+                <span className="font-semibold text-white capitalize">{analysis.confidence}</span>
               </p>
               {improvement !== null && (
                 <p
-                  className={`flex items-center gap-1.5 text-sm font-medium ${
+                  className={`flex items-center gap-2 text-sm font-semibold ${
                     improvement > 0
                       ? 'text-brand-green'
                       : improvement < 0
@@ -155,7 +158,7 @@ export function DecisionBriefPage() {
                   }`}
                   data-testid="score-improvement"
                 >
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  <ArrowUpRight size={15} aria-hidden="true" />
                   {improvement > 0 ? '+' : ''}
                   {improvement} vs previous test
                 </p>
@@ -168,40 +171,40 @@ export function DecisionBriefPage() {
           </div>
         </GlassPanel>
 
-        <GlassPanel className="flex flex-col justify-center gap-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
+        <GlassPanel level="panel" className="flex flex-col justify-center gap-4">
+          <p className="text-xs font-bold uppercase tracking-widest text-text-muted">
             Recommendation status
           </p>
           <p
-            className={`inline-flex w-fit items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold ${status.cls}`}
+            className={`inline-flex w-fit items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold shadow-inner ${status.cls}`}
           >
-            <status.Icon size={16} aria-hidden="true" />
+            <status.Icon size={18} aria-hidden="true" />
             {status.label}
           </p>
-          <p className="text-sm text-text-secondary">{status.note}</p>
+          <p className="text-sm leading-relaxed text-text-secondary">{status.note}</p>
         </GlassPanel>
       </div>
 
       {/* Dimensions */}
-      <GlassPanel>
+      <GlassPanel level="panel">
         <SectionHeading
           title="Score dimensions"
           description="How the draft performs on each communication dimension. For risk, lower is better."
         />
-        <ul className="grid gap-x-8 gap-y-4 md:grid-cols-2">
+        <ul className="mt-6 grid gap-x-12 gap-y-6 md:grid-cols-2">
           {[...positives, risk].map((d) => {
             const isRisk = d.id === 'risk';
             const good = isRisk ? d.score <= 35 : d.score >= 75;
             const mid = isRisk ? d.score <= 60 : d.score >= 45;
-            const barColor = good ? '#49B95D' : mid ? '#F28C28' : '#E2535D';
+            const barColor = good ? '#49B95D' : mid ? '#F59E0B' : '#E2535D';
             return (
-              <li key={d.id}>
-                <div className="mb-1 flex items-baseline justify-between gap-3">
-                  <span className="text-sm font-medium">
+              <li key={d.id} className="surface-card p-5 border border-white/5 shadow-sm rounded-2xl transition-soft hover:bg-white/5">
+                <div className="mb-2 flex items-baseline justify-between gap-3">
+                  <span className="text-sm font-semibold tracking-wide">
                     {d.label}
-                    {isRisk && <span className="ml-1.5 text-xs text-text-muted">(lower is better)</span>}
+                    {isRisk && <span className="ml-2 text-xs font-normal text-text-muted">(lower is better)</span>}
                   </span>
-                  <span className="text-sm font-semibold tabular-nums">{d.score}</span>
+                  <span className="text-lg font-bold tracking-tight text-white tabular-nums">{d.score}</span>
                 </div>
                 <div
                   role="meter"
@@ -209,15 +212,15 @@ export function DecisionBriefPage() {
                   aria-valuemax={100}
                   aria-valuenow={d.score}
                   aria-label={`${d.label}: ${d.score} out of 100${isRisk ? ', lower is better' : ''}`}
-                  className="h-2 overflow-hidden rounded-full"
+                  className="h-2 overflow-hidden rounded-full shadow-inner"
                   style={{ backgroundColor: `${barColor}2E` }}
                 >
                   <div
-                    className="h-full rounded-full transition-soft"
-                    style={{ width: `${d.score}%`, backgroundColor: barColor }}
+                    className="h-full rounded-full transition-soft relative"
+                    style={{ width: `${d.score}%`, backgroundColor: barColor, boxShadow: `0 0 10px ${barColor}` }}
                   />
                 </div>
-                <p className="mt-1 text-xs text-text-muted">{d.note}</p>
+                <p className="mt-3 text-xs leading-relaxed text-text-muted">{d.note}</p>
               </li>
             );
           })}
@@ -225,97 +228,107 @@ export function DecisionBriefPage() {
       </GlassPanel>
 
       {/* Executive summary + audiences */}
-      <div className="grid gap-4 xl:grid-cols-3">
-        <GlassPanel className="xl:col-span-2">
+      <div className="grid gap-6 xl:grid-cols-3">
+        <GlassPanel level="panel" className="xl:col-span-2">
           <SectionHeading title="Executive summary" />
-          <p className="text-sm leading-relaxed text-text-secondary">{analysis.summary}</p>
+          <p className="text-base font-medium leading-relaxed text-white mt-4">{analysis.summary}</p>
 
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-brand-green/25 bg-brand-green/8 p-4">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-green">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            <div className="rounded-2xl border border-brand-green/20 bg-brand-green/5 p-6 shadow-inner relative overflow-hidden">
+              <div className="absolute left-0 top-0 w-1 h-full bg-brand-green/50"></div>
+              <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand-green">
                 Likely to respond positively
               </p>
-              <ul className="space-y-1 text-sm text-text-secondary">
+              <ul className="space-y-2 text-sm font-medium text-text-primary">
                 {analysis.positiveAudiences.map((a) => (
-                  <li key={a}>{a}</li>
+                  <li key={a} className="flex items-center gap-2"><CheckCircle2 size={14} className="text-brand-green/70"/> {a}</li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-brand-amber/25 bg-brand-amber/8 p-4">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-amber">
+            <div className="rounded-2xl border border-brand-amber/20 bg-brand-amber/5 p-6 shadow-inner relative overflow-hidden">
+              <div className="absolute left-0 top-0 w-1 h-full bg-brand-amber/50"></div>
+              <p className="mb-3 text-xs font-bold uppercase tracking-widest text-brand-amber">
                 Requiring revision to win over
               </p>
-              <ul className="space-y-1 text-sm text-text-secondary">
+              <ul className="space-y-2 text-sm font-medium text-text-primary">
                 {analysis.revisionAudiences.map((a) => (
-                  <li key={a}>{a}</li>
+                  <li key={a} className="flex items-center gap-2"><AlertTriangle size={14} className="text-brand-amber/70"/> {a}</li>
                 ))}
               </ul>
             </div>
           </div>
 
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 surface-card p-6 rounded-2xl border border-white/5">
             <div>
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-muted">
                 Recommended channels
               </p>
-              <p className="text-sm text-text-secondary">{analysis.recommendedChannels.join(' · ')}</p>
+              <p className="text-sm font-medium text-text-primary">{analysis.recommendedChannels.join(' · ')}</p>
             </div>
             <div>
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-text-muted">
                 Recommended timing
               </p>
-              <p className="text-sm text-text-secondary">{analysis.recommendedTiming}</p>
+              <p className="text-sm font-medium text-text-primary">{analysis.recommendedTiming}</p>
             </div>
           </div>
         </GlassPanel>
 
         {/* Recommended rewrite */}
-        <GlassPanel>
+        <GlassPanel level="panel" className="flex flex-col relative overflow-hidden">
+          <div className="absolute right-0 top-0 w-64 h-64 bg-brand-blue/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
           <SectionHeading
             title="Recommended rewrite"
             description="A stronger version generated from the detected gaps."
           />
-          <blockquote className="rounded-2xl border border-brand-blue/25 bg-brand-blue/8 p-4 text-sm leading-relaxed text-text-secondary">
-            {analysis.recommendedRewrite}
+          <blockquote className="mt-4 flex-1 rounded-2xl border border-brand-blue/30 bg-brand-blue/10 p-6 text-sm leading-relaxed text-white shadow-inner relative z-10">
+            "{analysis.recommendedRewrite}"
           </blockquote>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-6 flex flex-wrap gap-3 relative z-10">
             <Button
               variant="primary"
               onClick={applyRecommendation}
               disabled={rewriteAlreadyApplied}
-              icon={<Wand2 size={14} aria-hidden="true" />}
+              icon={<Wand2 size={15} aria-hidden="true" />}
+              className="py-3 px-5 text-sm"
             >
               {rewriteAlreadyApplied ? 'Applied to draft' : 'Apply Recommendation'}
             </Button>
-            <Button variant="secondary" onClick={retest} icon={<RefreshCcw size={14} aria-hidden="true" />}>
-              Retest Message
+            <Button variant="secondary" onClick={retest} icon={<RefreshCcw size={15} aria-hidden="true" />} className="py-3 px-5 text-sm">
+              Retest
             </Button>
           </div>
         </GlassPanel>
       </div>
 
       {/* Quick wins / trade-offs / risks */}
-      <div className="grid gap-4 xl:grid-cols-3">
-        <GlassPanel>
+      <div className="grid gap-6 xl:grid-cols-3">
+        <GlassPanel level="panel">
           <SectionHeading title="Quick wins" />
-          <RecommendationList
-            items={analysis.quickWins}
-            icon={<Lightbulb size={16} className="text-brand-teal" />}
-          />
+          <div className="mt-4">
+            <RecommendationList
+              items={analysis.quickWins}
+              icon={<Lightbulb size={18} className="text-brand-teal" />}
+            />
+          </div>
         </GlassPanel>
-        <GlassPanel>
+        <GlassPanel level="panel">
           <SectionHeading title="Trade-offs" />
-          <RecommendationList
-            items={analysis.tradeOffs}
-            icon={<Scale size={16} className="text-brand-amber" />}
-          />
+          <div className="mt-4">
+            <RecommendationList
+              items={analysis.tradeOffs}
+              icon={<Scale size={18} className="text-brand-amber" />}
+            />
+          </div>
         </GlassPanel>
-        <GlassPanel>
+        <GlassPanel level="panel">
           <SectionHeading title="Risks" />
-          <RecommendationList
-            items={analysis.risks}
-            icon={<AlertTriangle size={16} className="text-brand-red" />}
-          />
+          <div className="mt-4">
+            <RecommendationList
+              items={analysis.risks}
+              icon={<AlertTriangle size={18} className="text-brand-red" />}
+            />
+          </div>
         </GlassPanel>
       </div>
 

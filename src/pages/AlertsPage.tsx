@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { BellRing, CheckCheck, Clock3, ShieldAlert, UserCheck } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { BellRing, BookmarkCheck, CheckCheck, Clock3, ShieldAlert, UserCheck } from 'lucide-react';
 import { GlassPanel } from '../components/ui/GlassPanel';
 import { Button } from '../components/ui/Button';
 import { DemoDisclaimer } from '../components/ui/DemoDisclaimer';
@@ -8,7 +9,8 @@ import { RecordDrawer } from '../components/enterprise/records';
 import { ExportMenu } from '../components/enterprise/ExportMenu';
 import { useDemo } from '../app/store';
 import { getAlert, resolveRecord, topicLabel } from '../services/enterprise/demoDataEngine';
-import type { AlertWorkflowState, EnterpriseAlert, SearchHit } from '../types/enterprise';
+import { search } from '../services/enterprise/searchIndex';
+import type { AlertWorkflowState, EnterpriseAlert, SearchCategory, SearchHit } from '../types/enterprise';
 
 const ALERT_WINDOW = 160;
 
@@ -21,6 +23,7 @@ const SEVERITY_STYLES: Record<EnterpriseAlert['severity'], string> = {
 
 export default function AlertsPage() {
   const { state, dispatch } = useDemo();
+  const navigate = useNavigate();
   const [severity, setSeverity] = useState('any');
   const [workflow, setWorkflow] = useState('any');
   const [query, setQuery] = useState('');
@@ -51,6 +54,16 @@ export default function AlertsPage() {
     return { unread };
   }, [state.enterprise.alertStates]);
 
+  // Saved searches double as custom watch rules with live match counts.
+  const watchRules = useMemo(
+    () =>
+      state.enterprise.savedSearches.slice(0, 5).map((s) => ({
+        ...s,
+        matches: search(s.query, { categories: s.categories as SearchCategory[] }, 1).total,
+      })),
+    [state.enterprise.savedSearches],
+  );
+
   return (
     <div className="flex flex-col gap-6 pb-12">
       <DemoDisclaimer />
@@ -79,6 +92,44 @@ export default function AlertsPage() {
         <StatChip label="Queue window" value={`${ALERT_WINDOW} recent`} />
         <StatChip label="Unactioned" value={String(counts.unread)} />
       </div>
+
+      {watchRules.length > 0 && (
+        <GlassPanel level="card" className="!p-5">
+          <h2 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-text-secondary mb-3">
+            <BookmarkCheck size={13} aria-hidden="true" />
+            Custom watch rules (from saved searches)
+          </h2>
+          <ul className="grid gap-2.5 md:grid-cols-2">
+            {watchRules.map((rule) => (
+              <li
+                key={rule.id}
+                className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-ink-900/50 p-3.5"
+              >
+                <div className="min-w-0">
+                  <p className="text-[13px] font-semibold text-white/90 truncate">{rule.name}</p>
+                  <p className="mt-0.5 text-[11px] text-text-muted truncate">
+                    “{rule.query || 'all records'}” ·{' '}
+                    <span className="text-brand-teal font-medium tabular-nums">
+                      ≈{Intl.NumberFormat('en-ZA').format(rule.matches)} matching records
+                    </span>
+                  </p>
+                </div>
+                <Button
+                  variant="ghost"
+                  className="!px-3 !py-1.5 !text-xs shrink-0"
+                  onClick={() => navigate('/search', { state: { query: rule.query } })}
+                >
+                  Open in Search
+                </Button>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[11px] text-text-muted">
+            Save a query in the Search Centre (or from any record drawer) and it appears here as a
+            watch rule with a live match count.
+          </p>
+        </GlassPanel>
+      )}
 
       <GlassPanel level="panel" className="!p-4">
         <div className="flex flex-wrap items-center gap-3">

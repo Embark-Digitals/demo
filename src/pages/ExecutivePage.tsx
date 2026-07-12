@@ -43,7 +43,7 @@ export default function ExecutivePage() {
   const { state, dispatch } = useDemo();
   const simMinutes = state.enterprise.clock.simMinutes;
   const [periodIdx, setPeriodIdx] = useState(0);
-  const [drill, setDrill] = useState<{ label: string; hits: SearchHit[] } | null>(null);
+  const [drill, setDrill] = useState<{ label: string; category: string; count: number } | null>(null);
   const [open, setOpen] = useState<SearchHit | null>(null);
   const [customising, setCustomising] = useState(false);
 
@@ -61,17 +61,19 @@ export default function ExecutivePage() {
     [period, simMinutes],
   );
 
-  const drillInto = (category: string, label: string) => {
-    const map: Record<string, (i: number) => SearchHit> = {
-      posts: getPost,
-      articles: getArticle,
-      broadcasts: getBroadcast,
-      alerts: getAlert,
-      stakeholders: getStakeholder,
-    };
-    const gen = map[category] ?? getPost;
-    setDrill({ label, hits: Array.from({ length: 6 }, (_, i) => gen(i)) });
+  const DRILL_GENERATORS: Record<string, (i: number) => SearchHit> = {
+    posts: getPost,
+    articles: getArticle,
+    broadcasts: getBroadcast,
+    alerts: getAlert,
+    stakeholders: getStakeholder,
   };
+
+  const drillInto = (category: string, label: string) => setDrill({ label, category, count: 6 });
+
+  const drillHits: SearchHit[] = drill
+    ? Array.from({ length: drill.count }, (_, i) => (DRILL_GENERATORS[drill.category] ?? getPost)(i))
+    : [];
 
   const toggleWidget = (id: string) => {
     dispatch({
@@ -195,10 +197,21 @@ export default function ExecutivePage() {
             </Button>
           </div>
           <ul className="grid gap-2.5 md:grid-cols-2">
-            {drill.hits.map((h) => (
+            {drillHits.map((h) => (
               <RecordRow key={h.id} hit={h} onOpen={setOpen} />
             ))}
           </ul>
+          {drill.count < 24 && (
+            <div className="mt-3 flex justify-center">
+              <Button
+                variant="ghost"
+                className="!px-4 !py-1.5 !text-xs"
+                onClick={() => setDrill({ ...drill, count: Math.min(24, drill.count + 6) })}
+              >
+                Show more supporting records
+              </Button>
+            </div>
+          )}
         </GlassPanel>
       )}
 

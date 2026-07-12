@@ -7,6 +7,7 @@ import { StatusBadge, RiskBadge } from '../components/ui/badges';
 import { EmptyState } from '../components/ui/states';
 import { useDemo } from '../app/store';
 import { personaService } from '../services/mock';
+import { getScenario } from '../data/scenarios';
 import type { Persona, PersonaReaction } from '../types/domain';
 
 const AVATAR_COLORS: Record<number, { bg: string; glow: string; text: string }> = {
@@ -159,6 +160,10 @@ export function PersonasPage() {
             <h1 className="text-lg font-bold text-white tracking-tight">Synthetic Focus Group</h1>
             <p className="text-sm text-text-secondary mt-1 max-w-xl">
               Eight synthetic research personas stress-test the draft from different lived contexts.
+            </p>
+            <p className="text-xs text-brand-teal font-medium mt-2">
+              Testing context: {getScenario(state.draft.scenarioId).name}
+              {state.analysis ? '' : ' — run an analysis in the Message Lab to populate reactions'}
             </p>
           </div>
         </div>

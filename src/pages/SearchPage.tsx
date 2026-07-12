@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { BookmarkPlus, History, Search as SearchIcon, Trash2 } from 'lucide-react';
 import { GlassPanel } from '../components/ui/GlassPanel';
 import { Button } from '../components/ui/Button';
@@ -26,8 +27,10 @@ const CATEGORY_LABELS: Record<SearchCategory, string> = {
 
 export default function SearchPage() {
   const { state, dispatch } = useDemo();
-  const [query, setQuery] = useState('application process');
-  const [submitted, setSubmitted] = useState('application process');
+  // Other modules (e.g. alert watch rules) can open a query via router state.
+  const incoming = (useLocation().state as { query?: string } | null)?.query;
+  const [query, setQuery] = useState(incoming ?? 'application process');
+  const [submitted, setSubmitted] = useState(incoming ?? 'application process');
   const [categories, setCategories] = useState<SearchCategory[]>([]);
   const [sentiment, setSentiment] = useState('any');
   const [province, setProvince] = useState('any');

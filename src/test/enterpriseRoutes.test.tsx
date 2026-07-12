@@ -115,4 +115,29 @@ describe('enterprise routes', () => {
     expect(await screen.findByText(/synthetic ai output/i)).toBeInTheDocument();
     expect(await screen.findByText(/confidence/i)).toBeInTheDocument();
   });
+
+  it('shows saved searches as custom watch rules on the Alerts page', async () => {
+    const user = userEvent.setup();
+    renderAt('/search');
+    const input = await screen.findByLabelText('Search query');
+    await user.clear(input);
+    await user.type(input, 'deadline documents');
+    await user.click(screen.getByRole('button', { name: /^search$/i }));
+    await user.click(screen.getByRole('button', { name: /save search/i }));
+
+    // The saved search must surface in Alerts as a watch rule with matches.
+    await user.click((await screen.findAllByRole('link', { name: 'Alerts' }))[0]);
+    expect(await screen.findByText(/custom watch rules/i)).toBeInTheDocument();
+    expect((await screen.findAllByText(/matching records/i)).length).toBeGreaterThan(0);
+    expect(screen.getByRole('button', { name: /open in search/i })).toBeInTheDocument();
+  });
+
+  it('expands executive drill-downs beyond the first six records', async () => {
+    const user = userEvent.setup();
+    renderAt('/executive');
+    await user.click(await screen.findByRole('button', { name: /net public sentiment/i }));
+    const before = screen.getAllByText(/social post/i).length;
+    await user.click(screen.getByRole('button', { name: /show more supporting records/i }));
+    expect(screen.getAllByText(/social post/i).length).toBeGreaterThan(before);
+  });
 });

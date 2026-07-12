@@ -2,6 +2,49 @@
 
 All notable changes to the Insight 360 demo.
 
+## [1.1.0] — 2026-07-12 (design branch — Enterprise Simulation Layer)
+
+### Added
+
+- Deterministic Demo Data Engine declaring a ~190 000-record logical universe
+  (posts, articles, broadcasts, stakeholders, influencers, journalists,
+  campaigns, alerts, reports; ten years of history) generated on demand by
+  seed — never materialised or shipped.
+- Central simulation clock (paused / realistic / 5× / 20× / presentation)
+  with top-bar controls; all live behaviour derives from one ticker.
+- Enterprise Search Centre: boolean queries, phrase search, facets, filters,
+  sorting, saved searches, history, suggestions and honest extrapolated
+  totals over deterministic hot windows.
+- Social Listening, Media Monitoring and a simulated live Broadcast Monitor
+  (play/pause/seek, rolling transcripts, transcript search, keyword jump,
+  mark-moment-to-report).
+- Alerts workspace with acknowledge/escalate/snooze/resolve workflow,
+  evidence drill-through, and saved-search-driven custom watch rules with
+  live match counts.
+- Stakeholder and Influencer intelligence with meters, watchlists,
+  comparison and fictional-profile labelling.
+- Campaign Centre (create/duplicate/archive/restore, performance series,
+  Message Lab linkage), Reports Centre (generate/preview/duplicate/schedule/
+  favourite/archive with print-to-PDF) and a drillable, customisable
+  Executive Centre.
+- Export engine producing real files (CSV, JSON, print/PDF) from the
+  currently filtered on-screen data.
+- Synthetic AI briefings with confidence, evidence coverage, assumptions and
+  human-review status — template-based and labelled as such.
+- Functional Settings (appearance preference, notifications, simulated
+  integrations, fictional users, presentation mode, confirmed reset).
+- Scenario library expanded to ten presets, including reputation crisis,
+  broadcast misinformation, stakeholder opposition and influencer-spike
+  events — every rewrite deterministically reaches approve-and-proceed.
+- Rebuilt mobile navigation as a fixed bottom tab bar (fixes squeezed
+  mobile layout) and wrap-safe top bar.
+- 40 new tests (63 total): engine determinism, boolean search, clock, alert
+  workflow, campaign/report lifecycle, exact baseline reset, route coverage
+  and scenario scoring.
+- Documentation set: enterprise architecture, data engine, search,
+  simulation, reporting/exports, AI model, performance strategy, enterprise
+  demo script, research limitations and partner handover.
+
 ## [1.0.0] — 2026-07-12
 
 ### Added

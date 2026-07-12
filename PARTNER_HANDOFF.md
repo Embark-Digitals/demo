@@ -74,20 +74,30 @@ npm run build  # tsc -b && vite build
   where the inline mobile nav squeezed page content); TopBar wraps cleanly
   at 390 px; zero horizontal document overflow; zero console errors.
 
-### Remaining (not started — next session's work)
+### Completed since the original checkpoint (2026-07-12, second session)
 
-- Documentation set: ENTERPRISE_SIMULATION_ARCHITECTURE.md, DEMO_DATA_ENGINE.md,
-  SEARCH_ARCHITECTURE.md, SIMULATION_ENGINE.md, REPORTING_AND_EXPORTS.md,
-  AI_SIMULATION_MODEL.md, PERFORMANCE_STRATEGY.md, ENTERPRISE_DEMO_SCRIPT.md,
-  RESEARCH_LIMITATIONS.md, CHANGELOG update. (FUNCTIONAL_MODULE_MAP.md exists.)
-- Deeper cross-module linking: saved-search → alert-rule automation, focus-group
-  session builder tied to campaigns, KPI drill-downs beyond the first six records.
-- The 10 seeded named scenarios (three exist from the baseline; crisis /
-  misinformation-event presets pending).
+- Full documentation set: ENTERPRISE_SIMULATION_ARCHITECTURE.md,
+  DEMO_DATA_ENGINE.md, SEARCH_ARCHITECTURE.md, SIMULATION_ENGINE.md,
+  REPORTING_AND_EXPORTS.md, AI_SIMULATION_MODEL.md, PERFORMANCE_STRATEGY.md,
+  ENTERPRISE_DEMO_SCRIPT.md, RESEARCH_LIMITATIONS.md, CHANGELOG 1.1.0.
+- Scenario library completed: ten presets including reputation crisis,
+  broadcast misinformation, stakeholder opposition and influencer spike —
+  every rewrite deterministically reaches approve-and-proceed (tested).
+- Cross-module linking: saved searches surface as custom watch rules on the
+  Alerts page with live match counts and reopen in Search via router state;
+  executive KPI drill-downs expand to 24 records; the focus group displays
+  its active scenario context.
+
+### Remaining (future work)
+
 - Virtualised long lists (current pagination caps mounted rows ≤ 60, which is
   performant; true virtualisation is an optimisation, not a fix).
-- Professional light theme (preference is recorded in Settings; theme CSS not built).
-- Broader E2E coverage for the new modules (unit + route tests exist).
+- Professional light theme (preference is recorded in Settings; theme CSS not
+  built — the surface system is deliberately dark-first).
+- Focus-group session builder with campaign/session history (reactions are
+  already scenario- and draft-connected).
+- Browser-driven E2E automation in CI (headless probes were run manually;
+  unit + route coverage is in Vitest).
 
 ### Known warnings / limitations
 

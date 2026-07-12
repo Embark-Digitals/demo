@@ -1,0 +1,95 @@
+name: Deploy design preview to GitHub Pages
+
+on:
+  push:
+    branches: [design/reference-ui-alignment]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-design-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build combined Pages artifact
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-app
+
+      - name: Checkout design branch
+        uses: actions/checkout@v4
+        with:
+          ref: design/reference-ui-alignment
+          path: preview-app
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install main dependencies
+        working-directory: main-app
+        run: npm ci
+
+      - name: Lint main
+        working-directory: main-app
+        run: npm run lint
+
+      - name: Test main
+        working-directory: main-app
+        run: npm run test
+
+      - name: Build main
+        working-directory: main-app
+        run: npm run build
+
+      - name: Install design dependencies
+        working-directory: preview-app
+        run: npm ci
+
+      - name: Lint design preview
+        working-directory: preview-app
+        run: npm run lint
+
+      - name: Test design preview
+        working-directory: preview-app
+        run: npm run test
+
+      - name: Build design preview
+        working-directory: preview-app
+        run: npm run build
+
+      - name: Assemble combined artifact
+        run: |
+          mkdir -p pages-artifact/preview
+          cp -R main-app/dist/. pages-artifact/
+          cp -R preview-app/dist/. pages-artifact/preview/
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload combined Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: pages-artifact
+
+  deploy:
+    name: Deploy combined preview
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -12,6 +12,35 @@ Workflow: [.github/workflows/deploy.yml](.github/workflows/deploy.yml)
 
 Expected address: **https://embark-digitals.github.io/demo/**
 
+## Design Preview Deployment
+
+Workflow: [.github/workflows/deploy-preview.yml](.github/workflows/deploy-preview.yml)
+
+- Triggers on every push to `design/reference-ui-alignment`, plus manual
+  `workflow_dispatch`.
+- The production root at **https://embark-digitals.github.io/demo/** is rebuilt from
+  `main`.
+- The design preview at **https://embark-digitals.github.io/demo/preview/** is rebuilt
+  from `design/reference-ui-alignment`.
+- The preview workflow checks out both branches separately, runs `npm ci`,
+  `npm run lint`, `npm run test` and `npm run build` for each branch, then publishes
+  one combined GitHub Pages artifact.
+- Artifact layout:
+
+```text
+pages-artifact/
+  index.html
+  assets/
+  preview/
+    index.html
+    assets/
+```
+
+GitHub Pages has one active artifact per repository, so every design-preview
+deployment must include a fresh `main` build at the root and the design build under
+`preview/`. The preview does not mean the design is final or approved. Merging the
+design branch into `main` remains a separate human-approved step.
+
 ### One-time repository activation
 
 If Pages has never been enabled for the repository:

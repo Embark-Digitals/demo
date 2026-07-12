@@ -4,70 +4,85 @@
 
 :root {
   /* Retain legacy variables for compatibility while migrating */
-  --ink: #090b0f;
-  --surface: rgba(24, 27, 34, 0.82);
-  --surface-raised: rgba(255, 255, 255, 0.06);
-  --border: rgba(255, 255, 255, 0.12);
-  --text-primary: #f5f7fa;
-  --text-secondary: #aeb5c2;
+  --ink: #141210;
+  --surface: rgba(38, 34, 32, 0.82);
+  --surface-raised: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f5f5f4;
+  --text-secondary: #a8a29e;
   color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
+  @apply bg-ink-950;
 }
 
 body {
-  @apply bg-ink-950 font-sans text-text-primary antialiased;
+  @apply bg-transparent font-sans text-text-primary antialiased;
   min-width: 360px;
 }
 
-/* Atmospheric background: warm amber, blue and teal glows (CSS only). */
+/* Atmospheric background: deep warm grey with burnt orange radial lighting. */
 .atmosphere {
   position: fixed;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(55rem 40rem at 85% 15%, rgba(245, 158, 11, 0.18), transparent 60%),
-    radial-gradient(46rem 34rem at -10% 24%, rgba(56, 189, 248, 0.12), transparent 62%),
-    radial-gradient(40rem 32rem at 62% 108%, rgba(45, 212, 191, 0.1), transparent 60%),
-    linear-gradient(180deg, #020617 0%, #090b0f 55%, #020617 100%);
+    radial-gradient(60rem 50rem at 85% 15%, rgba(234, 88, 12, 0.12), transparent 70%),
+    radial-gradient(40rem 32rem at 10% 24%, rgba(234, 88, 12, 0.05), transparent 62%),
+    linear-gradient(180deg, #141210 0%, #1a1715 55%, #141210 100%);
 }
 
-/* --- Surface Hierarchy (New Premium Glass Tokens) --- */
+/* --- Surface Hierarchy (New Premium Warm Glass Tokens) --- */
 
 /* Level 0: The Floating Shell */
 .surface-shell {
   @apply bg-surface-shell;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  box-shadow: 
-    0 25px 50px -12px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  box-shadow:
+    0 30px 60px -15px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 40px 0 rgba(234, 88, 12, 0.03); /* Extremely subtle warm inner glow */
 }
 
 /* Level 1: Primary Panels */
 .surface-panel {
   @apply bg-surface-panel;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
 }
 
 /* Level 2: Nested Cards / Forms */
 .surface-card {
   @apply bg-surface-card;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.4);
 }
 
 /* Level 3: Solid/Reports */
 .surface-solid {
   @apply bg-surface-solid;
   border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Level 4: Overlays (Drawers, Dialogs) */
+.surface-overlay {
+  @apply bg-surface-overlay;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  box-shadow:
+    0 40px 80px -20px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
 }
 
 /* Legacy Glass panel base. */
@@ -80,19 +95,19 @@ body {
 
 /* Focus visibility for keyboard users. */
 :focus-visible {
-  outline: 2px solid #f59e0b; /* Amber */
+  outline: 2px solid #ea580c; /* Primary Orange */
   outline-offset: 2px;
   border-radius: 6px;
 }
 
 ::selection {
-  background: rgba(245, 158, 11, 0.45);
+  background: rgba(234, 88, 12, 0.4);
 }
 
 /* Scrollbar, subtle. */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
 }
 
 /* Motion discipline: 150–300ms, and off entirely on request. */
@@ -150,34 +165,32 @@ body {
 
 /* Recharts text should use secondary text, never series colour. */
 .recharts-text {
-  fill: #94a3b8;
+  fill: #a8a29e;
   font-size: 11px;
 }
 
 .recharts-default-tooltip {
-  background-color: rgba(30, 41, 59, 0.85) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background-color: rgba(48, 44, 42, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 12px !important;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5) !important;
-  backdrop-filter: blur(12px) !important;
-  color: #f8fafc !important;
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(16px) !important;
+  color: #f5f5f4 !important;
 }
 
 .recharts-tooltip-item-name {
-  color: #94a3b8 !important;
+  color: #a8a29e !important;
 }
 
 .recharts-tooltip-item-value {
-  color: #f8fafc !important;
-  font-weight: 500 !important;
+  color: #f5f5f4 !important;
+  font-weight: 600 !important;
 }
 
 .chart-glow {
-  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.5));
+  filter: drop-shadow(0 0 8px rgba(234, 88, 12, 0.6));
 }
 
-.chart-glow-blue {
-  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.5));
+.chart-glow-secondary {
+  filter: drop-shadow(0 0 6px rgba(13, 148, 136, 0.4));
 }
-
-/* Screen-reader-only utility (Tailwind's sr-only exists; kept for clarity). */

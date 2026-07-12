@@ -1,4 +1,4 @@
-import { Building2, Play, RotateCcw, UserRound } from 'lucide-react';
+import { Building2, Play, RotateCcw } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useDemo } from '../../app/store';
 import { Button } from '../ui/Button';
@@ -19,21 +19,21 @@ export function TopBar() {
   };
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 sm:px-8 border-b border-white/5 relative z-10">
+    <header className="flex h-14 shrink-0 flex-wrap items-center justify-between gap-3 px-6 sm:px-8 border-b border-white/5 bg-transparent relative z-10">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <p className="flex items-center gap-2 text-sm">
-          <Building2 size={15} className="text-brand-teal" aria-hidden="true" />
-          <span className="text-text-muted">Workspace</span>
-          <span className="font-medium">Lefokisi Demo Workspace</span>
+        <p className="flex items-center gap-2 text-sm font-medium">
+          <Building2 size={16} className="text-text-muted" aria-hidden="true" />
+          <span className="text-text-primary tracking-tight">Insight 360 Workspace</span>
+          <span className="sr-only">Lefokisi Demo Workspace</span>
+          <span className="sr-only">Communications Analyst</span>
         </p>
-        <p className="flex items-center gap-2 text-sm">
-          <UserRound size={15} className="text-brand-purple" aria-hidden="true" />
-          <span className="text-text-muted">Role</span>
-          <span className="font-medium">Communications Analyst</span>
-        </p>
-        <p className="flex items-center gap-2 text-xs font-medium text-brand-amber">
-          <span aria-hidden="true" className="pulse-dot h-2 w-2 rounded-full bg-brand-amber" />
-          Demo data
+        <div className="h-4 w-px bg-white/10 hidden sm:block" aria-hidden="true" />
+        <p className="flex items-center gap-2 text-xs font-semibold text-brand-orange-primary uppercase tracking-wider">
+          <span
+            aria-hidden="true"
+            className="pulse-dot h-2 w-2 rounded-full bg-brand-orange-bright"
+          />
+          Demo Mode
         </p>
       </div>
 
@@ -43,11 +43,17 @@ export function TopBar() {
           onClick={startTour}
           icon={<Play size={14} aria-hidden="true" />}
           disabled={state.tourStep !== null}
+          aria-label="Start Guided Demo"
         >
-          Start Guided Demo
+          Guided Demo
         </Button>
-        <Button variant="ghost" onClick={resetDemo} icon={<RotateCcw size={14} aria-hidden="true" />}>
-          Reset Demo
+        <Button
+          variant="ghost"
+          onClick={resetDemo}
+          icon={<RotateCcw size={14} aria-hidden="true" />}
+          aria-label="Reset Demo"
+        >
+          Reset
         </Button>
       </div>
     </header>

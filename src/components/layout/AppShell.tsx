@@ -35,8 +35,8 @@ export function AppShell() {
         </div>
       </div>
 
-      {/* Mobile persistent navigation */}
-      <div className="lg:hidden">
+      {/* Mobile persistent navigation — fixed bottom bar */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-40">
         <MobileNavigation />
       </div>
 

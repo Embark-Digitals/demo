@@ -15,8 +15,8 @@ export function Sidebar() {
         </span>
       </div>
 
-      <nav aria-label="Primary" className="flex-1 w-full px-2">
-        <ul className="space-y-4 w-full flex flex-col items-center">
+      <nav aria-label="Primary" className="flex-1 w-full px-2 overflow-y-auto min-h-0">
+        <ul className="space-y-2 w-full flex flex-col items-center pb-4">
           {navItems.map(({ to, label, icon: Icon }) => (
             <li key={to} className="relative group flex justify-center w-full">
               <NavLink

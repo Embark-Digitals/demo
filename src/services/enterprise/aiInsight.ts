@@ -48,7 +48,10 @@ export function generateInsight(ctx: InsightContext): AIInsight {
   const key = `${ctx.module}|${ctx.topicId ?? ''}|${ctx.campaignId ?? ''}|${ctx.recordName ?? ''}|${Math.floor((ctx.simMinutes ?? 0) / 60)}`;
   const rnd = mulberry32(hashString(key));
   const topic = ctx.topicId ? topicLabel(ctx.topicId).toLowerCase() : 'the monitored conversation';
-  const campaign = ctx.campaignId ? getCampaign(Number(ctx.campaignId.slice(4))) : null;
+  // Only seeded campaign ids (cmp-<n>) resolve to engine records; user-created
+  // campaigns (cmp-user-<ts>) fall back to generic campaign language.
+  const seededMatch = ctx.campaignId?.match(/^cmp-(\d+)$/);
+  const campaign = seededMatch ? getCampaign(Number(seededMatch[1])) : null;
 
   const body: string[] = [];
   switch (ctx.module) {

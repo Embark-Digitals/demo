@@ -2,6 +2,7 @@ import { Building2, Play, RotateCcw } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useDemo } from '../../app/store';
 import { Button } from '../ui/Button';
+import { SimulationControls } from '../enterprise/SimulationControls';
 
 /** Workspace context, demo indicator and global demo controls. */
 export function TopBar() {
@@ -19,7 +20,7 @@ export function TopBar() {
   };
 
   return (
-    <header className="flex h-14 shrink-0 flex-wrap items-center justify-between gap-3 px-6 sm:px-8 border-b border-white/5 bg-transparent relative z-10">
+    <header className="flex min-h-14 shrink-0 flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-8 border-b border-white/5 bg-transparent relative z-10">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
         <p className="flex items-center gap-2 text-sm font-medium">
           <Building2 size={16} className="text-text-muted" aria-hidden="true" />
@@ -37,7 +38,9 @@ export function TopBar() {
         </p>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-2">
+        <SimulationControls />
+        <div className="h-4 w-px bg-white/10 hidden sm:block" aria-hidden="true" />
         <Button
           variant="primary"
           onClick={startTour}

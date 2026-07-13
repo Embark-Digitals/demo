@@ -14,6 +14,7 @@ import type {
   ReportRecord,
   SavedSearch,
 } from '../types/enterprise';
+import type { AssistantMessage } from '../types/assistant';
 import { defaultScenario, getScenario } from '../data/scenarios';
 import { governanceService, recommendationService } from '../services/mock';
 
@@ -48,6 +49,8 @@ export interface EnterpriseState {
   reportOverrides: Record<string, Partial<ReportRecord>>;
   /** Executive dashboard widget order (ids); hidden = absent. */
   dashboardWidgets: string[];
+  /** Conversational Intelligence assistant transcript (cleared on Reset Demo). */
+  assistant: AssistantMessage[];
   presentationMode: boolean;
   settings: EnterpriseSettings;
 }
@@ -73,6 +76,7 @@ export const initialEnterpriseState: EnterpriseState = {
   userReports: [],
   reportOverrides: {},
   dashboardWidgets: [...DEFAULT_DASHBOARD_WIDGETS],
+  assistant: [],
   presentationMode: false,
   settings: {
     appearance: 'dark',
@@ -165,6 +169,8 @@ export type DemoAction =
   | { type: 'create-report'; report: ReportRecord }
   | { type: 'report-override'; id: string; patch: Partial<ReportRecord> }
   | { type: 'dashboard-widgets'; widgets: string[] }
+  | { type: 'assistant-turn'; user: AssistantMessage; reply: AssistantMessage }
+  | { type: 'assistant-clear' }
   | { type: 'presentation-mode'; on: boolean }
   | { type: 'update-settings'; patch: Partial<EnterpriseSettings> };
 
@@ -455,6 +461,36 @@ export function demoReducer(state: DemoState, action: DemoAction): DemoState {
         ],
       };
 
+    case 'assistant-turn': {
+      const q = action.user.text[0] ?? '';
+      const label = q.length > 80 ? `${q.slice(0, 80)}…` : q;
+      return {
+        ...state,
+        enterprise: {
+          ...state.enterprise,
+          assistant: [...state.enterprise.assistant, action.user, action.reply],
+        },
+        audit: [
+          ...state.audit,
+          auditEvent(
+            'Communications Analyst',
+            'Assistant consulted',
+            `Asked the intelligence assistant: "${label}".`,
+          ),
+        ],
+      };
+    }
+
+    case 'assistant-clear':
+      return {
+        ...state,
+        enterprise: { ...state.enterprise, assistant: [] },
+        audit: [
+          ...state.audit,
+          auditEvent('Communications Analyst', 'Assistant cleared', 'Assistant conversation cleared.'),
+        ],
+      };
+
     case 'presentation-mode':
       return {
         ...state,
@@ -533,6 +569,7 @@ function loadPersisted(): DemoState {
           ...initialEnterpriseState.settings,
           ...(parsed.enterprise?.settings ?? {}),
         },
+        assistant: parsed.enterprise?.assistant ?? [],
         presentationMode: false,
       },
     };

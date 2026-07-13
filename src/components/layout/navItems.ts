@@ -14,6 +14,7 @@ import {
   Search,
   Settings,
   ShieldCheck,
+  Sparkles,
   UserRound,
   Users,
   UsersRound,
@@ -25,6 +26,7 @@ import {
  */
 export const navItems = [
   { to: '/overview', label: 'Overview', icon: Gauge },
+  { to: '/assistant', label: 'Assistant', icon: Sparkles },
   { to: '/search', label: 'Search Centre', icon: Search },
   { to: '/listening', label: 'Social Listening', icon: MessagesSquare },
   { to: '/media', label: 'Media Monitoring', icon: Newspaper },

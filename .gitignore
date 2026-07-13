@@ -33,6 +33,7 @@ desktop.ini
 
 # --- Local agent/tool folders ---
 .claude/
+.agents/
 
 # --- Logs & tooling ---
 logs/

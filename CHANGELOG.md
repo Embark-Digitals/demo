@@ -2,6 +2,27 @@
 
 All notable changes to the Insight 360 demo.
 
+## [1.2.0] — 2026-07-13 (Conversational Intelligence)
+
+### Added
+
+- **Intelligence Assistant** (`/assistant`) — a chat-first surface over the same
+  simulated universe. Ask in plain language ("What are people saying about us
+  this week?", "Give me an executive reputation brief"); a deterministic intent
+  router maps the question to the right capability and answers with a synthetic
+  briefing, an inline tool-card (sentiment trend, executive KPIs or topic mix)
+  and a deep link to the full module.
+- Answers reuse the existing engines (`generateInsight`, aggregates, topic mix)
+  so nothing new is fabricated: every answer carries a "Synthetic AI output"
+  label, a confidence badge and a provenance note, consistent with the rest of
+  the demo. No model is called.
+- Conversation lives in the one `DemoState` store (`enterprise.assistant`),
+  persists across reloads, is recorded in the governance audit trail, and clears
+  on Reset Demo. Suggestion chips on the empty state and after each answer.
+- New `Assistant` nav entry (second, after Overview) and a lazy-loaded route.
+- 5 new tests (68 total): intent routing, grounded card/deep-link per intent,
+  determinism, empty state and an end-to-end answer with its module link.
+
 ## [1.1.0] — 2026-07-12 (design branch — Enterprise Simulation Layer)
 
 ### Added

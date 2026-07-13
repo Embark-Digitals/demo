@@ -12,6 +12,7 @@ import { AboutPage } from '../pages/AboutPage';
 
 // Enterprise Simulation Layer routes are lazy-loaded so the baseline
 // experience keeps its original bundle profile.
+const AssistantPage = lazy(() => import('../pages/AssistantPage'));
 const SearchPage = lazy(() => import('../pages/SearchPage'));
 const ListeningPage = lazy(() => import('../pages/ListeningPage'));
 const MediaPage = lazy(() => import('../pages/MediaPage'));
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="/monitoring" element={<MonitoringPage />} />
         <Route path="/governance" element={<GovernancePage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/assistant" element={<Lazy><AssistantPage /></Lazy>} />
         <Route path="/search" element={<Lazy><SearchPage /></Lazy>} />
         <Route path="/listening" element={<Lazy><ListeningPage /></Lazy>} />
         <Route path="/media" element={<Lazy><MediaPage /></Lazy>} />
